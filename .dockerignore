@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!app.py
+!dasbor
+!data/apbd.csv
+!.streamlit/config.toml
+**/__pycache__
+**/.DS_Store

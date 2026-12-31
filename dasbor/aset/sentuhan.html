@@ -1,0 +1,19 @@
+<script>
+const d = window.parent.document;
+d.documentElement.lang = "id";
+d.querySelector("[data-testid=stMain]")?.setAttribute("role", "main");
+// Di perangkat bermode gelap Streamlit kadang memuat tema bawaannya, bukan config.toml. Muat ulang sekali memulihkannya.
+const w = window.parent;
+if (w.getComputedStyle(d.querySelector("[data-testid=stApp]")).colorScheme !== "light" && !w.sessionStorage.getItem("tema-diulang")) {
+  w.sessionStorage.setItem("tema-diulang", "1");
+  w.location.reload();
+}
+if (!d.getElementById("sentuh-grafik")) {
+  const s = d.createElement("script");
+  s.id = "sentuh-grafik";
+  s.textContent = `document.addEventListener("touchstart", e => {
+    if (e.target.closest && e.target.closest(".js-plotly-plot")) e.stopPropagation();
+  }, {capture: true, passive: true});`;
+  d.head.appendChild(s);
+}
+</script>
